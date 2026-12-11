@@ -1,0 +1,57 @@
+{
+  "name": "@formvk/antd-mobile",
+  "version": "0.1.0",
+  "description": "Ant Design Mobile v5 component bridge for Formvk",
+  "keywords": [
+    "antd-mobile",
+    "bridge",
+    "form",
+    "formvk",
+    "mobile",
+    "react"
+  ],
+  "license": "MIT",
+  "files": [
+    "dist"
+  ],
+  "type": "module",
+  "sideEffects": [
+    "*.css"
+  ],
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./style.css": "./dist/style.css",
+    "./package.json": "./package.json"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "tsc --noEmit && vite build",
+    "dev": "vite build --watch",
+    "typecheck": "tsc --noEmit",
+    "lint": "oxlint src"
+  },
+  "dependencies": {
+    "@formvk/core": "catalog:",
+    "@formvk/models": "catalog:",
+    "@formvk/react": "catalog:",
+    "@formvk/reactive": "catalog:",
+    "@formvk/reactive-react": "catalog:",
+    "@formvk/schema": "catalog:",
+    "@formvk/shared": "catalog:",
+    "classnames": "^2.5.1",
+    "dayjs": "^1.11.23"
+  },
+  "peerDependencies": {
+    "antd-mobile": "^5.0.0",
+    "react": ">=18",
+    "react-dom": ">=18"
+  }
+}

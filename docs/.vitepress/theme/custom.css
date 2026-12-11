@@ -1,0 +1,48 @@
+:root {
+  --vp-c-brand-1: #1677ff;
+  --vp-c-brand-2: #4096ff;
+  --vp-c-brand-3: #69b1ff;
+  --vp-c-brand-soft: rgba(22, 119, 255, 0.14);
+}
+
+.vp-doc table {
+  display: table;
+  width: 100%;
+}
+
+.vp-doc th,
+.vp-doc td {
+  padding: 8px 12px;
+}
+
+.vp-doc .custom-block {
+  border-radius: 8px;
+}
+
+/* 解除文档排版最大宽度限制，便于在桌面端并排查看代码与预览 */
+:root {
+  --vp-layout-max-width: 100% !important;
+}
+
+.VPDoc.has-aside .content-container,
+.content-container {
+  max-width: 100% !important;
+}
+
+.VPDoc .container,
+.VPDoc .content {
+  max-width: 100% !important;
+}
+
+/* 移动端组件预览区收敛到手机宽度，避免在宽屏上被拉伸失真 */
+.vitepress-demo-plugin-preview {
+  display: flex;
+  justify-content: center;
+  padding: 16px;
+  background: var(--vp-code-block-bg);
+}
+
+.vitepress-demo-plugin-preview > * {
+  width: 100%;
+  max-width: 420px;
+}

@@ -1,0 +1,308 @@
+/* formvk × antd-mobile 桥接层样式
+ * 尽量复用 antd-mobile 的全局 CSS 变量，仅在变量缺失时给出兜底值。
+ */
+
+.formvk-mobile-text {
+  color: var(--adm-color-text, #333);
+  font-size: var(--adm-font-size-main, 17px);
+  word-break: break-all;
+}
+
+.formvk-mobile-text-placeholder,
+.formvk-mobile-picker-trigger-placeholder {
+  color: var(--adm-color-text-light-solid, #cccccc);
+}
+
+.formvk-mobile-text-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+/* ---------- FormItem ---------- */
+
+.formvk-mobile-item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  padding: 12px 0;
+  font-size: var(--adm-font-size-main, 17px);
+  line-height: 1.5;
+}
+
+.formvk-mobile-item-label {
+  box-sizing: border-box;
+  flex: none;
+  color: var(--adm-color-text, #333);
+  word-break: break-all;
+}
+
+.formvk-mobile-item-label-asterisk {
+  margin-right: 4px;
+  color: var(--adm-color-danger, #ff3141);
+}
+
+.formvk-mobile-item-label-colon {
+  margin-left: 2px;
+}
+
+.formvk-mobile-item-control {
+  flex: 1;
+  min-width: 0;
+}
+
+.formvk-mobile-item-help,
+.formvk-mobile-item-extra {
+  width: 100%;
+  font-size: var(--adm-font-size-7, 13px);
+  line-height: 1.4;
+}
+
+.formvk-mobile-item-help {
+  color: var(--adm-color-danger, #ff3141);
+  margin-top: 4px;
+}
+
+.formvk-mobile-item-extra {
+  color: var(--adm-color-text-secondary, #999);
+  margin-top: 4px;
+}
+
+/* 水平布局：标签在左，控件在右 */
+.formvk-mobile-item-layout-horizontal .formvk-mobile-item-label {
+  width: 40%;
+  padding-right: 12px;
+  text-align: left;
+}
+
+.formvk-mobile-item-layout-horizontal .formvk-mobile-item-control {
+  width: 60%;
+}
+
+/* 垂直布局：标签在上，控件占满整行 */
+.formvk-mobile-item-layout-vertical {
+  flex-direction: column;
+}
+
+.formvk-mobile-item-layout-vertical .formvk-mobile-item-label,
+.formvk-mobile-item-layout-vertical .formvk-mobile-item-control {
+  width: 100%;
+}
+
+.formvk-mobile-item-layout-vertical .formvk-mobile-item-label {
+  margin-bottom: 6px;
+}
+
+/* 错误态行高亮（便于 scrollToFirstError 定位） */
+.formvk-mobile-item-error .formvk-mobile-item-label {
+  color: var(--adm-color-danger, #ff3141);
+}
+
+/* ---------- 按钮组 ---------- */
+
+.formvk-mobile-button-group {
+  display: flex;
+  gap: 12px;
+  width: 100%;
+}
+
+.formvk-mobile-button-group > * {
+  flex: 1;
+}
+
+/* ---------- Picker / DatePicker / Cascader 触发器 ---------- */
+
+.formvk-mobile-picker-trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 24px;
+  color: var(--adm-color-text, #333);
+  cursor: pointer;
+}
+
+.formvk-mobile-picker-trigger-value {
+  flex: 1;
+  min-width: 0;
+  word-break: break-all;
+}
+
+.formvk-mobile-picker-trigger-arrow {
+  flex: none;
+  margin-left: 8px;
+  color: var(--adm-color-text-light-solid, #cccccc);
+  font-size: 14px;
+}
+
+/* ---------- ArrayItems ---------- */
+
+.formvk-mobile-array-items {
+  width: 100%;
+}
+
+.formvk-mobile-array-items-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.formvk-mobile-array-items-item {
+  border: 1px solid var(--adm-color-border, #eeeeee);
+  border-radius: var(--adm-radius-m, 8px);
+  padding: 12px;
+  background: var(--adm-color-background, #fff);
+}
+
+.formvk-mobile-array-base-addition {
+  margin-top: 12px;
+}
+
+.formvk-mobile-array-base-operations {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.formvk-mobile-array-base-index {
+  color: var(--adm-color-text-secondary, #999);
+  font-size: var(--adm-font-size-7, 13px);
+}
+
+/* ---------- ImageUploader 阅读态 ---------- */
+
+.formvk-mobile-image-read-pretty {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.formvk-mobile-image-read-pretty img {
+  width: 72px;
+  height: 72px;
+  object-fit: cover;
+  border-radius: var(--adm-radius-s, 4px);
+}
+
+/* ---------- FormItem 内嵌 / 描边变体 ---------- */
+
+.formvk-mobile-item-inset {
+  padding: 12px;
+  background: var(--adm-color-fill-content, #f7f8fa);
+  border-radius: var(--adm-radius-m, 8px);
+}
+
+.formvk-mobile-item-bordered {
+  border-bottom: 1px solid var(--adm-color-border, #eeeeee);
+}
+
+/* ---------- FormLayout ---------- */
+
+.formvk-mobile-layout {
+  width: 100%;
+}
+
+.formvk-mobile-layout-inset .formvk-mobile-item {
+  padding-left: 12px;
+  padding-right: 12px;
+}
+
+.formvk-mobile-layout-bordered .formvk-mobile-item:last-child {
+  border-bottom: none;
+}
+
+/* ---------- FormTab / FormCollapse / FormStep / FormGrid ---------- */
+
+.formvk-mobile-tab,
+.formvk-mobile-collapse,
+.formvk-mobile-step,
+.formvk-mobile-grid {
+  width: 100%;
+}
+
+/* ---------- Password ---------- */
+
+.formvk-mobile-password {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.formvk-mobile-password > .adm-input {
+  flex: 1;
+  min-width: 0;
+}
+
+.formvk-mobile-password-toggle {
+  flex: none;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: var(--adm-color-primary, #1677ff);
+  font-size: var(--adm-font-size-7, 13px);
+}
+
+/* ---------- Editable ---------- */
+
+.formvk-mobile-editable {
+  width: 100%;
+}
+
+.formvk-mobile-editable-content {
+  position: relative;
+}
+
+.formvk-mobile-editable-btn {
+  flex: none;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: var(--adm-color-primary, #1677ff);
+  font-size: var(--adm-font-size-7, 13px);
+  white-space: nowrap;
+}
+
+.formvk-mobile-editable-edit-btn {
+  position: absolute;
+  top: 12px;
+  right: 0;
+}
+
+/* ---------- ArrayTabs / ArrayCards / ArrayCollapse ---------- */
+
+.formvk-mobile-array-tabs,
+.formvk-mobile-array-cards,
+.formvk-mobile-array-collapse {
+  width: 100%;
+}
+
+.formvk-mobile-array-tabs-addition,
+.formvk-mobile-array-cards > .formvk-mobile-array-base-addition {
+  margin-top: 12px;
+}
+
+.formvk-mobile-array-cards-item,
+.formvk-mobile-array-collapse-item {
+  margin-bottom: 12px;
+}
+
+.errors-badge .adm-badge-content {
+  background: var(--adm-color-danger, #ff3141);
+}
+
+/* ---------- PopupForm ---------- */
+
+.formvk-mobile-popup-form {
+  display: flex;
+  flex-direction: column;
+  max-height: 80vh;
+  overflow-y: auto;
+  padding: 16px;
+  border-radius: var(--adm-radius-l, 12px) var(--adm-radius-l, 12px) 0 0;
+}
+
+.formvk-mobile-popup-form-footer {
+  display: flex;
+  gap: 12px;
+  margin-top: 16px;
+}
