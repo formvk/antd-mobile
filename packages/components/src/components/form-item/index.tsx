@@ -25,10 +25,10 @@ export interface IFormItemProps {
   className?: string
   style?: CSSProperties
   children?: ReactNode
-  [key: string]: any
+  [key: string]: unknown
 }
 
-const joinMessages = (messages: any[]) => {
+const joinMessages = (messages: ReactNode[]) => {
   return messages.reduce<ReactNode[]>((buf, text, index) => {
     if (!text) return buf
     return index < messages.length - 1 ? buf.concat([text, ', ']) : buf.concat([text])
@@ -81,7 +81,7 @@ export const BaseItem: FC<PropsWithChildren<IFormItemProps>> = props => {
       )}
       <div className={`${prefixCls}-control`}>{children}</div>
       {feedbackText ? (
-        <div data-formvk-help={feedbackStatus || 'error'} aria-hidden="false" className={`${prefixCls}-help`}>
+        <div data-formvk-help={feedbackStatus || 'error'} className={`${prefixCls}-help`}>
           {feedbackText}
         </div>
       ) : null}

@@ -26,16 +26,7 @@ export const MyField = connect(MyInput)
 ```tsx
 import { connect, mapProps } from '@formvk/react'
 
-export const Switch = connect(
-  AmSwitch,
-  mapProps(
-    { value: 'checked' },
-    props => {
-      delete props.value
-      return { ...props }
-    }
-  )
-)
+export const Switch = connect(AmSwitch, mapProps({ value: 'checked' }))
 ```
 
 把 Schema 的 `enum`（字段 `dataSource`）映射到组件的 `options`：

@@ -40,7 +40,11 @@ export const PopupForm = observer((props: PopupFormProps) => {
 
   const handleOk = async () => {
     if ((await onOk?.()) === false) return
-    await popup.onSubmit()
+    try {
+      await popup.onSubmit()
+    } catch {
+      // 校验失败时 PopupModel.onSubmit 会 reject feedbacks，保持弹层打开
+    }
   }
 
   const handleCancel = async () => {

@@ -1,7 +1,7 @@
 import { connect, mapProps, mapReadPretty } from '@formvk/react'
 import type { ReactFC } from '@formvk/reactive-react'
 import { Checkbox as AmCheckbox } from 'antd-mobile'
-import type { CheckboxProps } from 'antd-mobile'
+import type { CheckboxGroupProps, CheckboxProps } from 'antd-mobile'
 import type { ReactNode } from 'react'
 
 import { TextSelect } from '../preview-text'
@@ -12,11 +12,8 @@ export interface CheckboxGroupOption {
   disabled?: boolean
 }
 
-export interface ICheckboxGroupProps {
+export interface ICheckboxGroupProps extends Omit<CheckboxGroupProps, 'children'> {
   options?: CheckboxGroupOption[]
-  value?: Array<string | number>
-  onChange?: (value: Array<string | number>) => void
-  disabled?: boolean
 }
 
 /**
@@ -25,7 +22,7 @@ export interface ICheckboxGroupProps {
  */
 const BaseCheckboxGroup: ReactFC<ICheckboxGroupProps> = props => {
   return (
-    <AmCheckbox.Group value={props.value} onChange={props.onChange as any} disabled={props.disabled}>
+    <AmCheckbox.Group value={props.value} onChange={props.onChange} disabled={props.disabled}>
       {(props.options ?? []).map(option => (
         <AmCheckbox key={option.value} value={option.value} disabled={option.disabled}>
           {option.label}
@@ -42,10 +39,4 @@ export const CheckboxGroup = connect(
 )
 
 /** 单个 Checkbox 用于布尔字段：value -> checked */
-export const Checkbox: ReactFC<CheckboxProps> = connect(
-  AmCheckbox,
-  mapProps({ value: 'checked' }, props => {
-    delete props['value']
-    return { ...props }
-  })
-)
+export const Checkbox: ReactFC<CheckboxProps> = connect(AmCheckbox, mapProps({ value: 'checked' }))

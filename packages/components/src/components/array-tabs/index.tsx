@@ -34,7 +34,9 @@ const FeedbackBadge: ReactFC<IFeedbackBadgeProps> = observer(props => {
   const field = useField<ArrayField>()
   if (!field) return null
   const tab = props.title === undefined ? `${field.title || 'Untitled'} ${props.index + 1}` : props.title
-  const errors = field.errors.filter(error => error.address?.includes(`${field.address}.${props.index}`))
+  // 用字段路径精确匹配，避免索引 1 命中 items.10 等前缀相同项
+  const path = field.address.concat(props.index)
+  const errors = field.form.queryFeedbacks({ type: 'error', address: `${path}.**` })
   if (errors.length) {
     return (
       <Badge content={errors.length} wrapperClassName="errors-badge">
@@ -53,8 +55,7 @@ export const ArrayTabs: FC<PropsWithChildren<IArrayTabsProps>> = observer(props 
   const prefixCls = usePrefixCls('array-tabs', restProps)
   if (!field || !schema) return null
 
-  const value = Array.isArray(field.value) ? field.value : []
-  const dataSource = value.length ? value : [{}]
+  const dataSource = Array.isArray(field.value) ? field.value : []
   const getKey = (index: number) => String(field.getRecordKey(index))
   const tabKeys = dataSource.map((_, index) => getKey(index))
   const mergedActiveKey = activeKey && tabKeys.includes(activeKey) ? activeKey : tabKeys[0]
@@ -69,20 +70,22 @@ export const ArrayTabs: FC<PropsWithChildren<IArrayTabsProps>> = observer(props 
   return (
     <ArrayBase>
       <div className={prefixCls}>
-        <Tabs activeKey={mergedActiveKey ?? null} onChange={setActiveKey}>
-          {dataSource.map((_, index) => {
-            const items = getArrayItemSchema(schema.items, index, itemSchemaMode)
-            return (
-              <Tabs.Tab
-                key={getKey(index)}
-                title={<FeedbackBadge index={index} title={renderTitle ? renderTitle(field, index) : undefined} />}
-                forceRender
-              >
-                {items ? <RecursionField schema={items} name={index} /> : null}
-              </Tabs.Tab>
-            )
-          })}
-        </Tabs>
+        {dataSource.length ? (
+          <Tabs activeKey={mergedActiveKey ?? null} onChange={setActiveKey}>
+            {dataSource.map((_, index) => {
+              const items = getArrayItemSchema(schema.items, index, itemSchemaMode)
+              return (
+                <Tabs.Tab
+                  key={getKey(index)}
+                  title={<FeedbackBadge index={index} title={renderTitle ? renderTitle(field, index) : undefined} />}
+                  forceRender
+                >
+                  {items ? <RecursionField schema={items} name={index} /> : null}
+                </Tabs.Tab>
+              )
+            })}
+          </Tabs>
+        ) : null}
         {addition ? <div className={`${prefixCls}-addition`}>{addition}</div> : null}
       </div>
     </ArrayBase>

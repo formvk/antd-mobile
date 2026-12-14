@@ -14,7 +14,8 @@ export const ArrayBaseContext = createContext<IArrayBaseContext | null>(null)
 
 export const ItemContext = createContext<IArrayBaseItemProps | null>(null)
 
-const takeRecord = (val: any, index?: number) => (typeof val === 'function' ? val(index) : val)
+const takeRecord = (val: IArrayBaseItemProps['record'] | number | undefined, index?: number) =>
+  typeof val === 'function' ? val(index ?? 0) : val
 
 export const useArray = () => {
   return useContext(ArrayBaseContext)

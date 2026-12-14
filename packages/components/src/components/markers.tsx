@@ -5,28 +5,28 @@ export interface ITabPaneProps {
   key: string | number
   title?: React.ReactNode
   children?: React.ReactNode
-  [key: string]: any
+  [key: string]: unknown
 }
 
 export interface ICollapsePanelProps {
   key: string | number
   title?: React.ReactNode
   children?: React.ReactNode
-  [key: string]: any
+  [key: string]: unknown
 }
 
 export interface IStepPaneProps {
   title?: React.ReactNode
   description?: React.ReactNode
   children?: React.ReactNode
-  [key: string]: any
+  [key: string]: unknown
 }
 
 export interface IColumnProps {
   /** 栅格占位列数 */
   span?: number
   children?: React.ReactNode
-  [key: string]: any
+  [key: string]: unknown
 }
 
 /**

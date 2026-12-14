@@ -1,7 +1,7 @@
 import { connect, mapProps, mapReadPretty } from '@formvk/react'
 import type { ReactFC } from '@formvk/reactive-react'
 import { Radio as AmRadio } from 'antd-mobile'
-import type { RadioProps } from 'antd-mobile'
+import type { RadioGroupProps, RadioProps } from 'antd-mobile'
 import type { ReactNode } from 'react'
 
 import { TextSelect } from '../preview-text'
@@ -12,11 +12,8 @@ export interface RadioGroupOption {
   disabled?: boolean
 }
 
-export interface IRadioGroupProps {
+export interface IRadioGroupProps extends Omit<RadioGroupProps, 'children'> {
   options?: RadioGroupOption[]
-  value?: string | number | null
-  onChange?: (value: string | number) => void
-  disabled?: boolean
 }
 
 /**
@@ -25,7 +22,7 @@ export interface IRadioGroupProps {
  */
 const BaseRadioGroup: ReactFC<IRadioGroupProps> = props => {
   return (
-    <AmRadio.Group value={props.value as any} onChange={props.onChange} disabled={props.disabled}>
+    <AmRadio.Group value={props.value} onChange={props.onChange} disabled={props.disabled}>
       {(props.options ?? []).map(option => (
         <AmRadio key={option.value} value={option.value} disabled={option.disabled}>
           {option.label}
@@ -38,10 +35,4 @@ const BaseRadioGroup: ReactFC<IRadioGroupProps> = props => {
 export const RadioGroup = connect(BaseRadioGroup, mapProps({ dataSource: 'options' }), mapReadPretty(TextSelect))
 
 /** 单个 Radio 用于布尔字段：value -> checked */
-export const Radio: ReactFC<RadioProps> = connect(
-  AmRadio,
-  mapProps({ value: 'checked' }, props => {
-    delete props['value']
-    return { ...props }
-  })
-)
+export const Radio: ReactFC<RadioProps> = connect(AmRadio, mapProps({ value: 'checked' }))

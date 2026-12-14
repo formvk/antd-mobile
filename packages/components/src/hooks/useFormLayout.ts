@@ -14,8 +14,6 @@ export interface IFormLayoutContext {
   labelAlign?: 'left' | 'right'
   /** 标签后是否显示冒号 */
   colon?: boolean
-  /** 控件尺寸 */
-  size?: 'small' | 'middle' | 'large'
   /** 是否使用卡片内嵌（圆角留白）布局 */
   inset?: boolean
   /** 是否展示边框 */

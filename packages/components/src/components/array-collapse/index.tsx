@@ -4,6 +4,7 @@ import { observer } from '@formvk/reactive-react'
 import type { ReactFC } from '@formvk/reactive-react'
 import type { ISchema } from '@formvk/schema'
 import { Badge, Card, Collapse, Empty } from 'antd-mobile'
+import type { CollapseProps } from 'antd-mobile'
 import cls from 'classnames'
 import { useEffect, useState } from 'react'
 
@@ -42,16 +43,17 @@ export const ArrayCollapse: ReactFC<IArrayCollapseProps> = observer(props => {
   const [activeKeys, setActiveKeys] = useState<string[]>(() =>
     field ? takeDefaultActiveKeys(field, defaultOpenPanelCount) : []
   )
+  const dataSource = Array.isArray(field?.value) ? field.value : []
 
-  if (!field) return null
-  if (!schema) throw new Error('can not found schema object')
-  const dataSource = Array.isArray(field.value) ? field.value : []
-
+  // Hook 必须早于条件返回，避免字段实例切换时 hooks 顺序变化
   useEffect(() => {
-    if (!field.modified && dataSource.length) {
+    if (field && !field.modified && dataSource.length) {
       setActiveKeys(takeDefaultActiveKeys(field, defaultOpenPanelCount))
     }
   }, [dataSource.length, field, defaultOpenPanelCount])
+
+  if (!field) return null
+  if (!schema) throw new Error('can not found schema object')
 
   const renderAddition = () =>
     schema.reduceProperties((addition, propertySchema, key) => {
@@ -70,6 +72,14 @@ export const ArrayCollapse: ReactFC<IArrayCollapseProps> = observer(props => {
     )
   }
 
+  // antd-mobile Collapse 的 accordion 与 activeKey/onChange 是联合类型（手风琴用单值，否则用数组），
+  // 这里按运行时分支组装后整体断言，避免逐 prop 用 any
+  const collapseProps = {
+    accordion,
+    activeKey: accordion ? (activeKeys[0] ?? null) : activeKeys,
+    onChange: (key: string | string[] | null) => setActiveKeys(Array.isArray(key) ? key : key ? [key] : []),
+  } as CollapseProps
+
   return (
     <ArrayBase
       onAdd={index => {
@@ -83,12 +93,7 @@ export const ArrayCollapse: ReactFC<IArrayCollapseProps> = observer(props => {
     >
       <div className={prefixCls}>
         {renderEmpty()}
-        <Collapse
-          accordion={accordion as any}
-          activeKey={(accordion ? (activeKeys[0] ?? null) : activeKeys) as any}
-          onChange={(key: any) => setActiveKeys(Array.isArray(key) ? key : key ? [key] : [])}
-          className={cls(`${prefixCls}-item`, props.className)}
-        >
+        <Collapse {...collapseProps} className={cls(`${prefixCls}-item`, props.className)}>
           {dataSource.map((item, index) => {
             const items = getArrayItemSchema(schema.items, index, itemSchemaMode)
             if (!items) return null

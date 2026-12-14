@@ -18,7 +18,7 @@
 | `onSubmitSuccess` | 提交成功回调 | `(payload) => void` |
 | `onSubmitFailed` | 校验失败回调 | `(feedbacks) => void` |
 | `loading` | 手动控制 loading；不传时自动取 `form.submitting` | `boolean` |
-| `onClick` | 点击事件，返回 `false` 可阻止提交 | `(e) => any` |
+| `onClick` | 点击事件，返回 `false` 可阻止提交 | `(e) => boolean \| void` |
 
 ## 说明
 

@@ -36,11 +36,11 @@ import { arrayComponents, fieldComponents, voidComponents } from '@formvk/antd-m
 import { createSchemaOptions } from '@formvk/react'
 
 export const { OptionsProvider, fragment: f } = createSchemaOptions({
-  // 字段组件（Input / Select 等）
+  // 字段组件（Input / Picker 等）
   components: fieldComponents,
   // 布局 / 装饰器组件（type: 'void'）
   voidComponents,
-  // 数组组件（ArrayItems / ArrayTable 等）
+  // 数组组件（ArrayItems / ArrayCards 等）
   arrayComponents,
   // 声明了 title 且未显式指定 decorator 时，自动补 FormItem
   defaultDecorator: 'FormItem',

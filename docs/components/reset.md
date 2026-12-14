@@ -14,4 +14,4 @@
 | `validate` | 重置后是否重新校验 | `boolean` | `false` |
 | `onResetValidateSuccess` | 重置后校验成功回调 | `(payload) => void` | - |
 | `onResetValidateFailed` | 重置后校验失败回调 | `(feedbacks) => void` | - |
-| `onClick` | 点击事件，返回 `false` 可阻止重置 | `(e) => any` | - |
+| `onClick` | 点击事件，返回 `false` 可阻止重置 | `(e) => boolean \| void` | - |

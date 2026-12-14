@@ -8,6 +8,7 @@ import cls from 'classnames'
 import { useEffect, useMemo } from 'react'
 
 import { isComponentOf, usePrefixCls } from '../../shared'
+import type { FormValue, PassthroughProps } from '../../shared'
 
 export interface IFormStep {
   connect: (steps: SchemaStep[], field: VoidField) => void
@@ -27,12 +28,12 @@ export interface IFormStepProps {
   className?: string
   style?: React.CSSProperties
   children?: React.ReactNode
-  [key: string]: any
+  [key: string]: unknown
 }
 
 type SchemaStep = {
   name: SchemaKey
-  props: any
+  props: PassthroughProps
   schema: Schema
 }
 
@@ -60,6 +61,7 @@ export const createFormStep = (defaultCurrent = 0): IFormStep => {
 
   const setDisplay = action.bound((target: number) => {
     const currentStep = env.steps[target]
+    if (!currentStep) return
     env.steps.forEach(({ name }) => {
       env.form?.query(`${env.field?.address}.${name}`).take(field => {
         if (name === currentStep.name) {
@@ -92,6 +94,8 @@ export const createFormStep = (defaultCurrent = 0): IFormStep => {
     },
     current: defaultCurrent,
     setCurrent(key: number) {
+      // 已连接步骤时忽略越界索引，避免把 current 写成不存在的步骤
+      if (env.steps.length && !env.steps[key]) return
       setDisplay(key)
       formStep.current = key
     },
@@ -115,7 +119,7 @@ export const createFormStep = (defaultCurrent = 0): IFormStep => {
       back()
     },
     submit(onSubmit) {
-      return env.form?.submit?.(onSubmit) as Promise<any>
+      return env.form?.submit?.(onSubmit) as Promise<FormValue>
     },
   })
   return formStep

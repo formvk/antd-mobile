@@ -43,7 +43,7 @@ const useFormItemProps = (): IFormItemProps => {
   }
   return {
     feedbackStatus: field.validateStatus === 'validating' ? 'pending' : field.validateStatus,
-    feedbackText: takeMessage() as any,
+    feedbackText: takeMessage(),
     extra: field.description,
   }
 }

@@ -1,8 +1,8 @@
-export const pickDataProps = (props: Record<string, any> = {}) => {
-  const results: Record<string, any> = {}
+export const pickDataProps = (props: Record<string, unknown> = {}) => {
+  const results: Record<string, unknown> = {}
 
   for (const key in props) {
-    if (key.includes('data-')) {
+    if (key.startsWith('data-')) {
       results[key] = props[key]
     }
   }

@@ -9,6 +9,7 @@ import cls from 'classnames'
 import { useState } from 'react'
 
 import { isComponentOf, usePrefixCls } from '../../shared'
+import type { PassthroughProps } from '../../shared'
 
 export interface IFormTab {
   activeKey?: string
@@ -23,7 +24,7 @@ export interface IFormTabProps extends Omit<TabsProps, 'children'> {
 const useTabs = () => {
   const tabsField = useField()
   const schema = useFieldSchema()
-  const tabs: { name: SchemaKey; props: any; schema: Schema }[] = []
+  const tabs: { name: SchemaKey; props: PassthroughProps; schema: Schema }[] = []
   if (!tabsField || !schema) return tabs
   schema.mapProperties((tabSchema, name) => {
     const field = tabsField.query(tabsField.address.concat(name)).take()
@@ -59,19 +60,20 @@ export const createFormTab = (defaultActiveKey?: string): IFormTab => {
 }
 
 export const FormTab: ReactFC<IFormTabProps> = observer(props => {
-  const { formTab, children: _children, ...rest } = props
+  const { formTab, children: _children, className, style, activeKey: activeKeyProp, onChange, ...tabsProps } = props
   const tabs = useTabs()
   const [fallbackTab] = useState<IFormTab>(() => createFormTab())
   const mergedFormTab = formTab ?? fallbackTab
-  const prefixCls = usePrefixCls('tab', rest)
-  const activeKey = rest.activeKey ?? mergedFormTab?.activeKey ?? undefined
+  const prefixCls = usePrefixCls('tab', props)
+  const activeKey = activeKeyProp ?? mergedFormTab?.activeKey ?? undefined
 
   return (
-    <div className={cls(prefixCls, rest.className)}>
+    <div className={cls(prefixCls, className)} style={style}>
       <Tabs
+        {...tabsProps}
         activeKey={activeKey ?? null}
         onChange={key => {
-          rest.onChange?.(key)
+          onChange?.(key)
           mergedFormTab?.setActiveKey?.(key)
         }}
       >

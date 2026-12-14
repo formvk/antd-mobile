@@ -2,24 +2,20 @@ import { connect, mapReadPretty } from '@formvk/react'
 import type { ReactFC } from '@formvk/reactive-react'
 import { Cascader as AmCascader } from 'antd-mobile'
 import type { CascaderProps } from 'antd-mobile'
+import type { CascaderOption, CascaderValue } from 'antd-mobile/es/components/cascader'
 import { useMemo, useState } from 'react'
 import type { ReactNode } from 'react'
 
 import { usePlaceholder, usePrefixCls } from '../../hooks'
 import { PickerTrigger } from '../picker/trigger'
 
-type CascaderOption = {
-  label?: ReactNode
-  value?: string | number
-  children?: CascaderOption[]
-  disabled?: boolean
-  [key: string]: any
-}
-
-export interface ICascaderProps extends Omit<CascaderProps, 'value' | 'onConfirm' | 'options' | 'children'> {
+export interface ICascaderProps extends Omit<
+  CascaderProps,
+  'value' | 'onConfirm' | 'options' | 'children' | 'visible' | 'onCancel' | 'onClose'
+> {
   options: CascaderOption[]
-  value?: Array<string | number>
-  onChange?: (value: Array<string | number>) => void
+  value?: CascaderValue[]
+  onChange?: (value: CascaderValue[]) => void
   placeholder?: string
   disabled?: boolean
   children?: ReactNode
@@ -28,7 +24,7 @@ export interface ICascaderProps extends Omit<CascaderProps, 'value' | 'onConfirm
 /** 按选中值路径在 options 树中逐级还原文案 */
 export const getCascaderLabels = (
   options: CascaderOption[],
-  value?: Array<string | number>,
+  value?: CascaderValue[],
   fieldNames?: { label?: string; value?: string; children?: string }
 ): ReactNode[] => {
   if (!Array.isArray(value) || !options?.length) return []
@@ -39,7 +35,7 @@ export const getCascaderLabels = (
   const labels: ReactNode[] = []
   let level: CascaderOption[] | undefined = options
   for (const val of value) {
-    const hit: CascaderOption | undefined = level?.find(item => item[valueKey] === val)
+    const hit = level?.find(item => item[valueKey] === val)
     if (!hit) break
     labels.push(hit[labelKey])
     level = hit[childrenKey] as CascaderOption[] | undefined
@@ -58,26 +54,29 @@ const BaseCascader: ReactFC<ICascaderProps> = props => {
 
   return (
     <AmCascader
-      {...(rest as any)}
-      options={options as any}
-      fieldNames={fieldNames as any}
-      value={value as any}
+      {...rest}
+      options={options}
+      fieldNames={fieldNames}
+      value={value}
       visible={visible}
-      onConfirm={(next: Array<string | number>) => {
+      onConfirm={next => {
         onChange?.(next)
         setVisible(false)
       }}
       onCancel={() => setVisible(false)}
       onClose={() => setVisible(false)}
     >
-      {children ?? (
-        <PickerTrigger
-          valueLabel={triggerLabel}
-          placeholder={placeholder}
-          disabled={disabled}
-          onClick={() => setVisible(true)}
-        />
-      )}
+      {/* antd-mobile 把 children 当渲染函数调用，必须传函数而不是元素 */}
+      {() =>
+        children ?? (
+          <PickerTrigger
+            valueLabel={triggerLabel}
+            placeholder={placeholder}
+            disabled={disabled}
+            onClick={() => setVisible(true)}
+          />
+        )
+      }
     </AmCascader>
   )
 }

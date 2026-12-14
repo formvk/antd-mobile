@@ -9,6 +9,7 @@ import cls from 'classnames'
 import { useMemo, useState } from 'react'
 
 import { isComponentOf, usePrefixCls } from '../../shared'
+import type { PassthroughProps } from '../../shared'
 
 export interface IFormGridState {
   columns: number
@@ -55,7 +56,7 @@ export const createFormGrid = (
 const useColumns = () => {
   const gridField = useField()
   const schema = useFieldSchema()
-  const columns: { name: SchemaKey; props: any; schema: Schema }[] = []
+  const columns: { name: SchemaKey; props: PassthroughProps; schema: Schema }[] = []
   if (!gridField || !schema) return columns
   schema.mapProperties((columnSchema, name) => {
     if (isComponentOf(columnSchema.component, 'Column')) {

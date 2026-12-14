@@ -3,11 +3,12 @@ import { FormProvider, useParentForm } from '@formvk/react'
 import type { ElementType, FC, FormEvent, PropsWithChildren, ReactNode } from 'react'
 
 import { Placeholder } from '../../hooks'
+import type { FormValue } from '../../shared'
 
 export interface FormProps {
   form?: FormType
   component?: ElementType
-  onAutoSubmit?: (values: any) => any
+  onAutoSubmit?: (values: FormValue) => void | Promise<unknown>
   onAutoSubmitFailed?: (feedbacks: IFormFeedback[]) => void
   /** 提交校验失败时滚动到第一个错误字段 */
   scrollToFirstError?: boolean
@@ -34,7 +35,7 @@ export const Form: FC<PropsWithChildren<FormProps>> = props => {
   const handleScrollToFirstError = (container: HTMLElement) => {
     if (!scrollToFirstError) return
     requestAnimationFrame(() => {
-      const errorHelp = container.querySelector<HTMLElement>('[data-formvk-help]:not([aria-hidden="true"])')
+      const errorHelp = container.querySelector<HTMLElement>('[data-formvk-help="error"]')
       ;(errorHelp?.parentElement ?? errorHelp)?.scrollIntoView({ block: 'center', behavior: 'smooth' })
     })
   }

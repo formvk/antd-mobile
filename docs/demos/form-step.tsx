@@ -1,5 +1,6 @@
 import { SchemaForm, createFormStep } from '@formvk/antd-mobile'
 import { createForm, createSchema } from '@formvk/react'
+import { observer } from '@formvk/reactive-react'
 import { Button, Space } from 'antd-mobile'
 import { useState } from 'react'
 
@@ -28,7 +29,8 @@ const schema = createSchema<FormValues>({
   }),
 })
 
-const Demo = () => {
+// formStep 为响应式实例，用 observer 包裹才能让 allowBack / allowNext 驱动按钮状态更新
+const Demo = observer(() => {
   const [form] = useState(() => createForm<FormValues>())
 
   return (
@@ -44,6 +46,6 @@ const Demo = () => {
       </Space>
     </div>
   )
-}
+})
 
 export default Demo

@@ -64,3 +64,10 @@ pickDataProps(props) // 仅包含 data-* 键的对象
 ## 类名前缀
 
 `DEFAULT_PREFIX` 常量值为 `formvk-mobile`，配合 `usePrefixCls` 生成全部组件类名。
+
+## 类型
+
+| 类型 | 说明 |
+| --- | --- |
+| `FormValue` | 表单值别名：具体结构由使用方 schema 决定，桥接层在编译期无法收敛 |
+| `PassthroughProps` | 透传型 props 别名，用于 schema `componentProps` 这类键值由目标组件决定的场景 |

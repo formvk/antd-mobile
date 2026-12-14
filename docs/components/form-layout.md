@@ -19,7 +19,6 @@
 | `labelWidth` | 水平布局下的标签宽度 | `number \| string` | - |
 | `labelAlign` | 标签对齐 | `'left' \| 'right'` | - |
 | `colon` | 标签后是否显示冒号 | `boolean` | `false` |
-| `size` | 控件尺寸，透传给支持的 antd-mobile 组件 | `'small' \| 'middle' \| 'large'` | - |
 | `inset` | 卡片内嵌（圆角留白）布局 | `boolean` | `false` |
 | `bordered` | 是否展示字段分隔边框 | `boolean` | `false` |
 | `spaceGap` | 下发给内部 `Space` 的间距（px） | `number` | - |

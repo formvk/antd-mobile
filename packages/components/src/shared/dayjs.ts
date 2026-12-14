@@ -2,10 +2,15 @@ import { isArr, isFn, isEmpty } from '@formvk/shared'
 import dayjs from 'dayjs'
 import type { ConfigType, Dayjs } from 'dayjs'
 
+import type { FormValue } from './types'
+
 export function dayjsable(value: ConfigType, format?: string): Dayjs
 export function dayjsable(value: ConfigType[], format?: string): Dayjs[]
 
-export function dayjsable(value: ConfigType | ConfigType[], format?: string): any {
+export function dayjsable(
+  value: ConfigType | ConfigType[],
+  format?: string
+): Dayjs | Dayjs[] | ConfigType | ConfigType[] {
   if (!value) return value
   if (Array.isArray(value)) {
     return value.map(val => {
@@ -22,8 +27,14 @@ export function dayjsable(value: ConfigType | ConfigType[], format?: string): an
   }
 }
 
-export const formatDayjsValue = (value: any, format: any, placeholder?: string): string | string[] => {
-  const validFormatDate = (date: any, dateFormat: any) => {
+type DateFormat = string | ((date: FormValue) => string)
+
+export const formatDayjsValue = (
+  value: FormValue,
+  format: DateFormat | DateFormat[],
+  placeholder?: string
+): string | string[] => {
+  const validFormatDate = (date: FormValue, dateFormat: string) => {
     if (typeof date === 'number') {
       return dayjs(date).format(dateFormat)
     }
@@ -31,7 +42,7 @@ export const formatDayjsValue = (value: any, format: any, placeholder?: string):
     return parsedDate.isValid() ? parsedDate.format(dateFormat) : date
   }
 
-  const formatDate = (date: any, dateFormat: any, i = 0) => {
+  const formatDate = (date: FormValue, dateFormat: DateFormat | DateFormat[], i = 0) => {
     if (!date) return placeholder
     if (isArr(dateFormat)) {
       const formatItem = dateFormat[i]

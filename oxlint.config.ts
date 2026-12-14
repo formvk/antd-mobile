@@ -22,7 +22,7 @@ export default defineConfig({
     'react/no-array-index-key': 'warn',
     'react/self-closing-comp': 'warn',
     'react/react-in-jsx-scope': 'off',
-    'typescript/no-explicit-any': 'off',
+    'typescript/no-explicit-any': 'error',
     'typescript/consistent-type-imports': 'warn',
     'no-console': ['warn', { allow: ['warn', 'error'] }],
   },

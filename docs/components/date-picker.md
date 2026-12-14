@@ -19,6 +19,10 @@
 
 内部用 `dayjsable` 解析字段值，因此字符串（如 `"2026-01-01"`）与 `Date` 都能正确回显。显示格式缺省时按 `precision` 自动选择（`day` → `YYYY-MM-DD`）。
 
+## 说明
+
+- 弹层显隐由组件内部管理，`visible` / `onCancel` / `onClose` 不作为字段属性透传。
+
 ## 阅读态
 
 `readPretty` 下按 `format`（或精度默认格式）格式化展示。

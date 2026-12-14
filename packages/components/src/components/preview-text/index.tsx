@@ -9,19 +9,21 @@ import type { FC, HTMLAttributes, PropsWithChildren, ReactNode } from 'react'
 
 import { usePlaceholder, usePrefixCls } from '../../hooks'
 import { formatDayjsValue } from '../../shared'
+import type { FormValue } from '../../shared/types'
 
 export { Placeholder, PlaceholderContext, usePlaceholder } from '../../hooks'
 
 export interface ITextProps extends HTMLAttributes<HTMLDivElement> {
   prefixCls?: string
-  value?: any
+  value?: FormValue
 }
 
 const InternalText: ReactFC<ITextProps> = observer((props: PropsWithChildren<ITextProps>) => {
   const prefixCls = usePrefixCls('text', props)
+  const display = usePlaceholder(props.value)
   return (
     <div className={cls(prefixCls, props.className)} style={props.style}>
-      {usePlaceholder(props.value)}
+      {display}
     </div>
   )
 })
@@ -29,23 +31,16 @@ const InternalText: ReactFC<ITextProps> = observer((props: PropsWithChildren<ITe
 export const Text = InternalText
 
 /** Input / TextArea / Search / Stepper 等纯文本控件阅读态 */
-export const TextInput: ReactFC<ITextProps> = observer(props => {
-  const prefixCls = usePrefixCls('text', props)
-  return (
-    <div className={cls(prefixCls, props.className)} style={props.style}>
-      {usePlaceholder(props.value)}
-    </div>
-  )
-})
+export const TextInput: ReactFC<ITextProps> = Text
 
 interface IReadPrettyOption {
   label?: ReactNode
-  value?: any
-  [key: string]: any
+  value?: FormValue
+  [key: string]: FormValue
 }
 
 interface ITextSelectProps extends HTMLAttributes<HTMLDivElement> {
-  value?: any
+  value?: FormValue
   options?: IReadPrettyOption[]
   /** 多选（值为数组）时按多值处理 */
   multiple?: boolean
@@ -69,12 +64,12 @@ export const TextSelect: FC<PropsWithChildren<ITextSelectProps>> = observer(prop
       ? props.options
       : []
 
-  const findLabel = (val: any): ReactNode => {
+  const findLabel = (val: FormValue): ReactNode => {
     const hit = dataSource.find(item => item[valueKey] === val)
     return hit?.[labelKey] ?? val ?? placeholder
   }
 
-  const renderTags = (values: any[]) => {
+  const renderTags = (values: FormValue[]) => {
     if (!values.length) return placeholder
     return (
       <div className={cls(`${prefixCls}-tags`, props.className)} style={props.style}>
@@ -99,9 +94,9 @@ export const TextSelect: FC<PropsWithChildren<ITextSelectProps>> = observer(prop
 
 interface ITreeOption {
   label?: ReactNode
-  value?: any
+  value?: FormValue
   children?: ITreeOption[]
-  [key: string]: any
+  [key: string]: FormValue
 }
 
 interface ITextTreeSelectProps extends HTMLAttributes<HTMLDivElement> {
@@ -152,9 +147,10 @@ export const TextTreeSelect: ReactFC<ITextTreeSelectProps> = observer(props => {
 export const TextSlider: ReactFC<ITextProps & { range?: boolean }> = props => {
   const prefixCls = usePrefixCls('text', props)
   const value = isArr(props.value) ? props.value.join('~') : props.value
+  const display = usePlaceholder(value)
   return (
     <div className={cls(prefixCls, props.className)} style={props.style}>
-      {usePlaceholder(value)}
+      {display}
     </div>
   )
 }

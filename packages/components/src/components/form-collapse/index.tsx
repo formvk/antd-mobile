@@ -5,10 +5,12 @@ import type { ReactFC } from '@formvk/reactive-react'
 import type { Schema, SchemaKey } from '@formvk/schema'
 import { toArr } from '@formvk/shared'
 import { Collapse } from 'antd-mobile'
+import type { CollapseProps } from 'antd-mobile'
 import cls from 'classnames'
 import { useState } from 'react'
 
 import { isComponentOf, usePrefixCls } from '../../shared'
+import type { PassthroughProps } from '../../shared'
 
 type ActiveKeys = string | number | Array<string | number>
 type ActiveKey = string | number
@@ -28,13 +30,16 @@ export interface IFormCollapseProps {
   className?: string
   style?: React.CSSProperties
   children?: React.ReactNode
-  [key: string]: any
+  onChange?: (activeKeys: string | string[] | null) => void
+  /** 初始展开的面板 key，仅未受控时生效 */
+  defaultActiveKey?: ActiveKeys
+  [key: string]: unknown
 }
 
 const usePanels = () => {
   const collapseField = useField()
   const schema = useFieldSchema()
-  const panels: { name: SchemaKey; key: SchemaKey; props: any; schema: Schema }[] = []
+  const panels: { name: SchemaKey; key: SchemaKey; props: PassthroughProps; schema: Schema }[] = []
   if (!collapseField || !schema) return panels
   schema.mapProperties((panelSchema, name) => {
     const field = collapseField.query(collapseField.address.concat(name)).take()
@@ -103,16 +108,19 @@ export const FormCollapse: ReactFC<IFormCollapseProps> = observer(props => {
     return panels.map(item => String(item.key))
   }
 
+  // antd-mobile Collapse 的 accordion 与 activeKey/onChange 是联合类型（手风琴用单值，否则用数组），
+  // 这里按运行时分支组装后整体断言，避免逐 prop 用 any
+  const collapseProps = {
+    accordion,
+    activeKey: takeActiveKeys(),
+    onChange: (key: string | string[] | null) => {
+      rest.onChange?.(key)
+      mergedFormCollapse?.setActiveKeys?.(key ?? '')
+    },
+  } as CollapseProps
+
   return (
-    <Collapse
-      accordion={accordion as any}
-      className={cls(prefixCls, rest.className)}
-      activeKey={takeActiveKeys() as any}
-      onChange={(key: any) => {
-        rest.onChange?.(key)
-        mergedFormCollapse?.setActiveKeys?.(key)
-      }}
-    >
+    <Collapse {...collapseProps} className={cls(prefixCls, rest.className)} style={rest.style}>
       {panels.map(({ props: panelProps, schema, name, key }) => (
         <Collapse.Panel
           key={String(key)}

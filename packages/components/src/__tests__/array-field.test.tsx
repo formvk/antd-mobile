@@ -1,3 +1,4 @@
+import type { ArrayField } from '@formvk/core'
 import { createForm, createSchema } from '@formvk/react'
 import type { ReactElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
@@ -33,7 +34,7 @@ describe('ArrayItems', () => {
     let html = renderForm()
     expect(countInputs(html)).toBe(2)
 
-    const usersField = form.query('users').take() as any
+    const usersField = form.query('users').take() as ArrayField
     await usersField.push({ name: 'b' })
     html = renderForm()
     expect(countInputs(html)).toBe(3)
@@ -45,7 +46,7 @@ describe('ArrayItems', () => {
     expect(html).not.toContain('value="a"')
     expect(html).toContain('value="b"')
 
-    const tagsField = form.query('tags').take() as any
+    const tagsField = form.query('tags').take() as ArrayField
     await tagsField.push('y')
     html = renderForm()
     expect(countInputs(html)).toBe(3)

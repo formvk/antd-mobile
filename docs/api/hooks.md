@@ -1,6 +1,6 @@
 # Hooks
 
-包内自用并对外导出的 React Hooks 与 Context，主要用于编写自定义组件 / 自定义数组操作。
+包内使用或对外导出的 React Hooks 与 Context，主要用于编写自定义组件 / 自定义数组操作。
 
 ## 布局与样式
 
@@ -10,7 +10,7 @@
 
 ```ts
 const layout = useFormLayout() // IFormLayoutContext
-// layout: { layout?, labelWidth?, labelAlign?, colon?, size?, inset?, bordered?, spaceGap? }
+// layout: { layout?, labelWidth?, labelAlign?, colon?, inset?, bordered?, spaceGap? }
 ```
 
 ### usePrefixCls

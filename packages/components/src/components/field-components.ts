@@ -27,6 +27,7 @@ export { Radio, RadioGroup } from './radio'
 export type { IRadioGroupProps, RadioGroupOption } from './radio'
 
 export { Rate } from './rate'
+export type { IRateProps } from './rate'
 
 export { Search } from './search'
 

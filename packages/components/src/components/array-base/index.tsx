@@ -6,20 +6,22 @@ import type { ReactFC } from '@formvk/reactive-react'
 import { clone, isStr, isUndef, isValid } from '@formvk/shared'
 import { Button } from 'antd-mobile'
 import type { ButtonProps } from 'antd-mobile'
+import cls from 'classnames'
 import { useMemo } from 'react'
 import type { FC, HTMLAttributes } from 'react'
 
 import { ArrayBaseContext, ItemContext, useArray, useIndex } from '../../hooks'
 import { usePrefixCls } from '../../shared'
+import type { FormValue } from '../../shared/types'
 
 export interface IAdditionProps extends ButtonProps {
   method?: 'push' | 'unshift'
-  defaultValue?: any
+  defaultValue?: FormValue
 }
 
 export interface IArrayBaseItemProps {
   index: number
-  record: ((index: number) => Record<string, any>) | Record<string, any>
+  record: ((index: number) => Record<string, FormValue>) | Record<string, FormValue>
 }
 
 export interface IArrayBaseProps {
@@ -34,7 +36,7 @@ export interface IArrayBaseProps {
 export { useArray, useIndex, useRecord } from '../../hooks'
 export type { IArrayBaseContext } from '../../hooks'
 
-const getSchemaDefaultValue = (schema?: Schema): any => {
+const getSchemaDefaultValue = (schema?: Schema): FormValue => {
   if (schema?.type === 'array') return []
   if (schema?.type === 'object') return {}
   if (schema?.type === 'void') {
@@ -45,7 +47,7 @@ const getSchemaDefaultValue = (schema?: Schema): any => {
   }
 }
 
-const getDefaultValue = (defaultValue: any, schema: Schema) => {
+const getDefaultValue = (defaultValue: FormValue, schema: Schema) => {
   if (isValid(defaultValue)) return clone(defaultValue)
   if (Array.isArray(schema?.items)) return getSchemaDefaultValue(schema?.items[0])
   return getSchemaDefaultValue(schema?.items)
@@ -71,7 +73,7 @@ export const Index: FC<HTMLAttributes<HTMLSpanElement>> = props => {
   const index = useIndex()
   const prefixCls = usePrefixCls('array-base')
   return (
-    <span {...props} className={`${prefixCls}-index`}>
+    <span {...props} className={cls(`${prefixCls}-index`, props.className)}>
       #{(index || 0) + 1}.
     </span>
   )
@@ -92,8 +94,8 @@ export const Addition = observer<IAdditionProps>(
         fill="outline"
         size="small"
         {...props}
-        className={`${prefixCls}-addition`}
-        disabled={self?.disabled}
+        className={cls(`${prefixCls}-addition`, props.className)}
+        disabled={self?.disabled || props.disabled}
         onClick={e => {
           if (array.props?.disabled) return
           const defaultValue = getDefaultValue(props.defaultValue, array.schema)
@@ -119,6 +121,7 @@ export const Remove = observer<ButtonProps>(
     const index = useIndex()
     const self = useField()
     const array = useArray()
+    const prefixCls = usePrefixCls('array-base')
     if (!array) return null
     if (array.field?.pattern !== 'editable') return null
     return (
@@ -126,7 +129,8 @@ export const Remove = observer<ButtonProps>(
         size="small"
         color="danger"
         {...props}
-        disabled={self?.disabled}
+        className={cls(prefixCls, props.className)}
+        disabled={self?.disabled || props.disabled}
         onClick={e => {
           if (self?.disabled) return
           e.stopPropagation()
@@ -157,8 +161,8 @@ export const MoveUp = observer<ButtonProps>(
       <Button
         size="small"
         {...props}
-        className={prefixCls}
-        disabled={self?.disabled || index === 0}
+        className={cls(prefixCls, props.className)}
+        disabled={self?.disabled || props.disabled || index === 0}
         onClick={e => {
           if (self?.disabled) return
           e.stopPropagation()
@@ -187,8 +191,8 @@ export const MoveDown = observer<ButtonProps>(
       <Button
         size="small"
         {...props}
-        className={prefixCls}
-        disabled={self?.disabled || index >= total - 1}
+        className={cls(prefixCls, props.className)}
+        disabled={self?.disabled || props.disabled || index >= total - 1}
         onClick={e => {
           if (self?.disabled) return
           e.stopPropagation()
@@ -204,7 +208,7 @@ export const MoveDown = observer<ButtonProps>(
   { displayName: 'MoveDown' }
 )
 
-export const Copy = observer<ButtonProps & { copyRecord?: (record: any, index: number) => any }>(
+export const Copy = observer<ButtonProps & { copyRecord?: (record: FormValue, index: number) => FormValue }>(
   props => {
     const { copyRecord, ...restProps } = props
     const index = useIndex()
@@ -217,8 +221,8 @@ export const Copy = observer<ButtonProps & { copyRecord?: (record: any, index: n
       <Button
         size="small"
         {...restProps}
-        className={prefixCls}
-        disabled={self?.disabled}
+        className={cls(prefixCls, props.className)}
+        disabled={self?.disabled || props.disabled}
         onClick={e => {
           if (self?.disabled) return
           e.stopPropagation()
