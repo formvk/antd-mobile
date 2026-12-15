@@ -10,7 +10,7 @@ export const Input = connect(AmInput, mapReadPretty(TextInput))
 
 ## Text 组件族
 
-所有阅读态组件集中在 `preview-text` 模块，前缀统一为 `formvk-mobile-text`：
+所有阅读态组件集中在 `preview-text` 模块，前缀统一为 `adm-formvk-text`：
 
 - `TextInput`：直接展示值，用于文本、数字、验证码等。
 - `TextSelect`：按值从 `dataSource` 还原选项文案，多值以 `Tag` 展示。

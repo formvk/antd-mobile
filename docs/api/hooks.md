@@ -15,11 +15,26 @@ const layout = useFormLayout() // IFormLayoutContext
 
 ### usePrefixCls
 
-生成带统一前缀的类名，默认前缀 `formvk-mobile`。
+生成带统一前缀的类名，默认前缀 `adm-formvk`。
 
 ```ts
-usePrefixCls('item') // 'formvk-mobile-item'
+usePrefixCls('item') // 'adm-formvk-item'
 usePrefixCls('item', props) // props.prefixCls 存在时优先使用
+```
+
+### setPrefixCls
+
+全局覆盖类名前缀，通常只在应用入口调用一次。需与 Less 变量 `@formvk-prefix` 保持一致，详见[安装 - 自定义前缀](/guide/install#自定义前缀)。
+
+```ts
+setPrefixCls('my-prefix')
+getPrefixCls('item') // 'my-prefix-item'
+```
+
+`DEFAULT_PREFIX` 为默认前缀常量，可用于重置：
+
+```ts
+setPrefixCls(DEFAULT_PREFIX)
 ```
 
 ### useOverflow

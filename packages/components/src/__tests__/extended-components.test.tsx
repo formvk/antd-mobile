@@ -24,7 +24,7 @@ describe('新增字段控件', () => {
     const html = renderSchema(form, schema)
     expect(html).toContain('type="password"')
     expect(html).toContain('显示')
-    expect(html).toContain('formvk-mobile-password')
+    expect(html).toContain('adm-formvk-password')
   })
 
   it('OTP 映射为 antd-mobile PasscodeInput', () => {
@@ -93,7 +93,7 @@ describe('布局容器', () => {
       }),
     })
     const html = renderSchema(form, schema)
-    expect(html).toContain('formvk-mobile-layout')
+    expect(html).toContain('adm-formvk-layout')
   })
 
   it('FormTab 扫描 TabPane 渲染标签标题', () => {

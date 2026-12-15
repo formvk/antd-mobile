@@ -4,7 +4,7 @@ import type { ReactElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { describe, expect, it } from 'vitest'
 
-import { Form, createFormStep } from '../index'
+import { DEFAULT_PREFIX, Form, createFormStep, setPrefixCls } from '../index'
 import { f, SchemaField } from './helpers'
 
 const render = (node: ReactElement) => renderToStaticMarkup(node)
@@ -86,21 +86,21 @@ describe('选择器家族编辑态', () => {
       city: f.Picker({ title: '城市', componentProps: { columns: [[{ label: '北京', value: 'bj' }]] } }),
     })
     const html = renderSchema(createForm({ values: { city: ['bj'] } }), schema)
-    expect(html).toContain('formvk-mobile-picker-trigger')
+    expect(html).toContain('adm-formvk-picker-trigger')
     expect(html).toContain('北京')
   })
 
   it('DatePicker 编辑态回显日期', () => {
     const schema = createSchema({ birthday: f.DatePicker({ title: '出生日期' }) })
     const html = renderSchema(createForm({ values: { birthday: '2024-01-02' } }), schema)
-    expect(html).toContain('formvk-mobile-picker-trigger')
+    expect(html).toContain('adm-formvk-picker-trigger')
     expect(html).toContain('2024-01-02')
   })
 
   it('TimePicker 编辑态回显时间', () => {
     const schema = createSchema({ time: f.TimePicker({ title: '提醒时间' }) })
     const html = renderSchema(createForm({ values: { time: '13:45' } }), schema)
-    expect(html).toContain('formvk-mobile-picker-trigger')
+    expect(html).toContain('adm-formvk-picker-trigger')
     expect(html).toContain('13:45')
   })
 
@@ -114,7 +114,28 @@ describe('选择器家族编辑态', () => {
       }),
     })
     const html = renderSchema(createForm({ values: { region: ['zj', 'hz'] } }), schema)
-    expect(html).toContain('formvk-mobile-picker-trigger')
+    expect(html).toContain('adm-formvk-picker-trigger')
     expect(html).toContain('浙江 / 杭州')
+  })
+})
+
+describe('类名前缀', () => {
+  const schema = createSchema({ name: f.Input({ title: '姓名' }) })
+
+  it('默认使用 adm-formvk 前缀', () => {
+    const html = renderSchema(createForm({ values: {} }), schema)
+    expect(html).toContain('adm-formvk-item')
+  })
+
+  it('setPrefixCls 可全局覆盖，重置后恢复默认', () => {
+    setPrefixCls('my-prefix')
+    try {
+      const html = renderSchema(createForm({ values: {} }), schema)
+      expect(html).toContain('my-prefix-item')
+      expect(html).not.toContain('adm-formvk-item')
+    } finally {
+      setPrefixCls(DEFAULT_PREFIX)
+    }
+    expect(renderSchema(createForm({ values: {} }), schema)).toContain('adm-formvk-item')
   })
 })

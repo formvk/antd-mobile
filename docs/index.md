@@ -18,8 +18,8 @@ features:
     details: 用一份 Schema 描述字段、布局与联动，字段状态、校验与生命周期由 Formvk 内核统一管理。
   - title: 移动端组件桥接
     details: 覆盖基础字段、选择器、日期级联、数组组件与底部弹层表单，行为与桌面版 @formvk/antd 契约对齐。
-  - title: 普通 CSS 样式
-    details: 样式收敛到 formvk-mobile 前缀的单一 style.css，复用 antd-mobile 全局 CSS 变量，不引入 cssinjs。
+  - title: Less 样式 + 可定制前缀
+    details: 样式用 Less 编写，同时提供 less 源码与编译后的 style.css，前缀可通过 Less 变量与 setPrefixCls 自定义。
   - title: TypeScript
     details: 完整类型声明；Schema 支持 createSchema + f 构建，并自动推导组件与布局属性。
 ---

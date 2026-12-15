@@ -25,7 +25,7 @@
 ## 样式差异
 
 - 桌面版基于 `@ant-design/cssinjs`，跟随 antd 主题，无需引入 CSS。
-- 移动端使用普通 CSS 文件，类名统一前缀 `formvk-mobile`，颜色 / 圆角 / 字号优先复用 antd-mobile 的 `--adm-*` 全局变量。
+- 移动端使用 Less 编写、编译为普通 CSS，同时提供 `style.less` 与 `style.css` 两种产物；类名统一前缀 `adm-formvk`（可通过 Less 变量 + `setPrefixCls` 自定义），颜色 / 圆角 / 字号优先复用 antd-mobile 的 `--adm-*` 全局变量。
 
 ## 弹窗差异
 

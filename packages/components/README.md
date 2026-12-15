@@ -9,7 +9,7 @@ Formvk 的 Ant Design Mobile v5 组件桥接层，用 Schema 驱动移动端表�
 - **Schema 驱动**：一份 Schema 描述字段、布局与联动，状态、校验与生命周期由 Formvk 内核统一管理
 - **移动端组件桥接**：覆盖基础字段、阅读态、数组组件、布局容器与底部弹层表单
 - **应用级一次接入**：业务侧用 `createSchemaOptions` 注册包导出的组件映射，产出的 `OptionsProvider` 与 `f` 构造器在入口注入一次即可
-- **普通 CSS 样式**：样式收敛到单一 `formvk-mobile-*` 前缀的 `style.css`，不引入 cssinjs，随包入口自动注入
+- **Less 样式 + 可定制前缀**：样式用 Less 编写，提供 `style.less` 源码与编译后的 `style.css`，前缀可通过 Less 变量与 `setPrefixCls` 自定义
 - **TypeScript**：完整类型声明，`createSchema` + `f` 自动推导组件与布局属性
 
 ## 安装
@@ -131,8 +131,17 @@ import { SchemaForm } from '@formvk/antd-mobile'
 
 ## 样式说明
 
-- 样式不使用 cssinjs，全部落在普通 CSS 文件 `style.css`，类名统一前缀 `formvk-mobile`。
+- 样式使用 Less 编写，产物同时包含编译后的 `style.css` 与未编译的 `style.less`，类名默认前缀 `adm-formvk`。
 - 包入口已通过副作用导入注入样式，使用打包器（Vite / Webpack 等）时无需手动引入；也可显式 `import '@formvk/antd-mobile/style.css'`。
+- 自定义前缀时改为引入 `style.less`，并在 import 之后覆盖 Less 变量（Less 变量按最后一次声明取值）：
+
+```less
+@import '@formvk/antd-mobile/style.less';
+@formvk-prefix: my-prefix;
+```
+
+同时在应用入口调用 `setPrefixCls('my-prefix')`，保证 JS 生成的类名与编译后的选择器一致。
+
 - 颜色、圆角、字号等优先复用 antd-mobile 的全局 CSS 变量（如 `--adm-color-primary`、`--adm-radius-m`），仅在变量缺失处给出兜底值。
 
 ## License

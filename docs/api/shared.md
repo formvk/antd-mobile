@@ -63,7 +63,7 @@ pickDataProps(props) // 仅包含 data-* 键的对象
 
 ## 类名前缀
 
-`DEFAULT_PREFIX` 常量值为 `formvk-mobile`，配合 `usePrefixCls` 生成全部组件类名。
+`DEFAULT_PREFIX` 常量值为 `adm-formvk`，配合 `usePrefixCls` 生成全部组件类名；应用入口可调用 `setPrefixCls` 全局覆盖（需与 Less 变量 `@formvk-prefix` 保持一致，见[安装 - 自定义前缀](/guide/install#自定义前缀)）。
 
 ## 类型
 

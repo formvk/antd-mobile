@@ -1,18 +1,27 @@
 /* formvk × antd-mobile 桥接层样式
  * 尽量复用 antd-mobile 的全局 CSS 变量，仅在变量缺失时给出兜底值。
+ *
+ * 类名前缀由 Less 变量控制，默认 `adm-formvk`。
+ * 自定义前缀时需要同时做两件事，保证 JS 生成的类名与样式选择器一致：
+ * 1. 在本文件之后声明同名变量（Less 变量按最后一次声明取值），重新编译出 CSS：
+ *    @import '@formvk/antd-mobile/style.less';
+ *    @formvk-prefix: my-prefix;
+ * 2. 应用入口调用 setPrefixCls('my-prefix')。
  */
 
-.formvk-mobile-text {
+@formvk-prefix: adm-formvk;
+
+.@{formvk-prefix}-text {
   color: var(--adm-color-text, #333);
   font-size: var(--adm-font-size-main, 17px);
   word-break: break-all;
 }
 
-.formvk-mobile-picker-trigger-placeholder {
+.@{formvk-prefix}-picker-trigger-placeholder {
   color: var(--adm-color-text-light-solid, #cccccc);
 }
 
-.formvk-mobile-text-tags {
+.@{formvk-prefix}-text-tags {
   display: flex;
   flex-wrap: wrap;
   gap: 4px;
@@ -20,7 +29,7 @@
 
 /* ---------- FormItem ---------- */
 
-.formvk-mobile-item {
+.@{formvk-prefix}-item {
   display: flex;
   flex-wrap: wrap;
   align-items: flex-start;
@@ -29,89 +38,89 @@
   line-height: 1.5;
 }
 
-.formvk-mobile-item-label {
+.@{formvk-prefix}-item-label {
   box-sizing: border-box;
   flex: none;
   color: var(--adm-color-text, #333);
   word-break: break-all;
 }
 
-.formvk-mobile-item-label-asterisk {
+.@{formvk-prefix}-item-label-asterisk {
   margin-right: 4px;
   color: var(--adm-color-danger, #ff3141);
 }
 
-.formvk-mobile-item-label-colon {
+.@{formvk-prefix}-item-label-colon {
   margin-left: 2px;
 }
 
-.formvk-mobile-item-control {
+.@{formvk-prefix}-item-control {
   flex: 1;
   min-width: 0;
 }
 
-.formvk-mobile-item-help,
-.formvk-mobile-item-extra {
+.@{formvk-prefix}-item-help,
+.@{formvk-prefix}-item-extra {
   width: 100%;
   font-size: var(--adm-font-size-7, 13px);
   line-height: 1.4;
 }
 
-.formvk-mobile-item-help {
+.@{formvk-prefix}-item-help {
   color: var(--adm-color-danger, #ff3141);
   margin-top: 4px;
 }
 
-.formvk-mobile-item-extra {
+.@{formvk-prefix}-item-extra {
   color: var(--adm-color-text-secondary, #999);
   margin-top: 4px;
 }
 
 /* 水平布局：标签在左，控件在右 */
-.formvk-mobile-item-layout-horizontal .formvk-mobile-item-label {
+.@{formvk-prefix}-item-layout-horizontal .@{formvk-prefix}-item-label {
   width: 40%;
   padding-right: 12px;
   text-align: left;
 }
 
-.formvk-mobile-item-layout-horizontal .formvk-mobile-item-control {
+.@{formvk-prefix}-item-layout-horizontal .@{formvk-prefix}-item-control {
   width: 60%;
 }
 
 /* 垂直布局：标签在上，控件占满整行 */
-.formvk-mobile-item-layout-vertical {
+.@{formvk-prefix}-item-layout-vertical {
   flex-direction: column;
 }
 
-.formvk-mobile-item-layout-vertical .formvk-mobile-item-label,
-.formvk-mobile-item-layout-vertical .formvk-mobile-item-control {
+.@{formvk-prefix}-item-layout-vertical .@{formvk-prefix}-item-label,
+.@{formvk-prefix}-item-layout-vertical .@{formvk-prefix}-item-control {
   width: 100%;
 }
 
-.formvk-mobile-item-layout-vertical .formvk-mobile-item-label {
+.@{formvk-prefix}-item-layout-vertical .@{formvk-prefix}-item-label {
   margin-bottom: 6px;
 }
 
 /* 错误态行高亮（便于 scrollToFirstError 定位） */
-.formvk-mobile-item-error .formvk-mobile-item-label {
+.@{formvk-prefix}-item-error .@{formvk-prefix}-item-label {
   color: var(--adm-color-danger, #ff3141);
 }
 
 /* ---------- 按钮组 ---------- */
 
-.formvk-mobile-button-group {
+.@{formvk-prefix}-button-group {
   display: flex;
   gap: 12px;
   width: 100%;
 }
 
-.formvk-mobile-button-group > * {
+.@{formvk-prefix}-button-group > * {
   flex: 1;
 }
 
 /* ---------- Picker / DatePicker / Cascader 触发器 ---------- */
 
-.formvk-mobile-picker-trigger {
+.@{formvk-prefix}-picker-trigger {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -120,61 +129,61 @@
   cursor: pointer;
 }
 
-.formvk-mobile-picker-trigger-value {
+.@{formvk-prefix}-picker-trigger-value {
   flex: 1;
   min-width: 0;
   word-break: break-all;
 }
 
-.formvk-mobile-picker-trigger-arrow {
+.@{formvk-prefix}-picker-trigger-arrow {
   flex: none;
   margin-left: 8px;
   color: var(--adm-color-text-light-solid, #cccccc);
   font-size: 14px;
 }
 
-.formvk-mobile-picker-trigger-disabled {
+.@{formvk-prefix}-picker-trigger-disabled {
   opacity: 0.4;
   cursor: not-allowed;
 }
 
 /* ---------- ArrayItems ---------- */
 
-.formvk-mobile-array-items {
+.@{formvk-prefix}-array-items {
   width: 100%;
 }
 
-.formvk-mobile-array-items-list {
+.@{formvk-prefix}-array-items-list {
   display: flex;
   flex-direction: column;
   gap: 12px;
 }
 
-.formvk-mobile-array-items-item {
+.@{formvk-prefix}-array-items-item {
   border: 1px solid var(--adm-color-border, #eeeeee);
   border-radius: var(--adm-radius-m, 8px);
   padding: 12px;
   background: var(--adm-color-background, #fff);
 }
 
-.formvk-mobile-array-base-addition {
+.@{formvk-prefix}-array-base-addition {
   margin-top: 12px;
 }
 
-.formvk-mobile-array-base-index {
+.@{formvk-prefix}-array-base-index {
   color: var(--adm-color-text-secondary, #999);
   font-size: var(--adm-font-size-7, 13px);
 }
 
 /* ---------- ImageUploader 阅读态 ---------- */
 
-.formvk-mobile-image-read-pretty {
+.@{formvk-prefix}-image-read-pretty {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
 }
 
-.formvk-mobile-image-read-pretty img {
+.@{formvk-prefix}-image-read-pretty img {
   width: 72px;
   height: 72px;
   object-fit: cover;
@@ -183,54 +192,54 @@
 
 /* ---------- FormItem 内嵌 / 描边变体 ---------- */
 
-.formvk-mobile-item-inset {
+.@{formvk-prefix}-item-inset {
   padding: 12px;
   background: var(--adm-color-fill-content, #f7f8fa);
   border-radius: var(--adm-radius-m, 8px);
 }
 
-.formvk-mobile-item-bordered {
+.@{formvk-prefix}-item-bordered {
   border-bottom: 1px solid var(--adm-color-border, #eeeeee);
 }
 
 /* ---------- FormLayout ---------- */
 
-.formvk-mobile-layout {
+.@{formvk-prefix}-layout {
   width: 100%;
 }
 
-.formvk-mobile-layout-inset .formvk-mobile-item {
+.@{formvk-prefix}-layout-inset .@{formvk-prefix}-item {
   padding-left: 12px;
   padding-right: 12px;
 }
 
-.formvk-mobile-layout-bordered .formvk-mobile-item:last-child {
+.@{formvk-prefix}-layout-bordered .@{formvk-prefix}-item:last-child {
   border-bottom: none;
 }
 
 /* ---------- FormTab / FormCollapse / FormStep / FormGrid ---------- */
 
-.formvk-mobile-tab,
-.formvk-mobile-collapse,
-.formvk-mobile-step,
-.formvk-mobile-grid {
+.@{formvk-prefix}-tab,
+.@{formvk-prefix}-collapse,
+.@{formvk-prefix}-step,
+.@{formvk-prefix}-grid {
   width: 100%;
 }
 
 /* ---------- Password ---------- */
 
-.formvk-mobile-password {
+.@{formvk-prefix}-password {
   display: flex;
   align-items: center;
   gap: 8px;
 }
 
-.formvk-mobile-password > .adm-input {
+.@{formvk-prefix}-password > .adm-input {
   flex: 1;
   min-width: 0;
 }
 
-.formvk-mobile-password-toggle {
+.@{formvk-prefix}-password-toggle {
   flex: none;
   padding: 0;
   border: none;
@@ -241,15 +250,15 @@
 
 /* ---------- Editable ---------- */
 
-.formvk-mobile-editable {
+.@{formvk-prefix}-editable {
   width: 100%;
 }
 
-.formvk-mobile-editable-content {
+.@{formvk-prefix}-editable-content {
   position: relative;
 }
 
-.formvk-mobile-editable-btn {
+.@{formvk-prefix}-editable-btn {
   flex: none;
   padding: 0;
   border: none;
@@ -259,7 +268,7 @@
   white-space: nowrap;
 }
 
-.formvk-mobile-editable-edit-btn {
+.@{formvk-prefix}-editable-edit-btn {
   position: absolute;
   top: 12px;
   right: 0;
@@ -267,29 +276,29 @@
 
 /* ---------- ArrayTabs / ArrayCards / ArrayCollapse ---------- */
 
-.formvk-mobile-array-tabs,
-.formvk-mobile-array-cards,
-.formvk-mobile-array-collapse {
+.@{formvk-prefix}-array-tabs,
+.@{formvk-prefix}-array-cards,
+.@{formvk-prefix}-array-collapse {
   width: 100%;
 }
 
-.formvk-mobile-array-tabs-addition,
-.formvk-mobile-array-cards > .formvk-mobile-array-base-addition {
+.@{formvk-prefix}-array-tabs-addition,
+.@{formvk-prefix}-array-cards > .@{formvk-prefix}-array-base-addition {
   margin-top: 12px;
 }
 
-.formvk-mobile-array-cards-item,
-.formvk-mobile-array-collapse-item {
+.@{formvk-prefix}-array-cards-item,
+.@{formvk-prefix}-array-collapse-item {
   margin-bottom: 12px;
 }
 
-.errors-badge .adm-badge-content {
+.@{formvk-prefix}-errors-badge .adm-badge-content {
   background: var(--adm-color-danger, #ff3141);
 }
 
 /* ---------- PopupForm ---------- */
 
-.formvk-mobile-popup-form {
+.@{formvk-prefix}-popup-form {
   display: flex;
   flex-direction: column;
   max-height: 80vh;
@@ -298,7 +307,7 @@
   border-radius: var(--adm-radius-l, 12px) var(--adm-radius-l, 12px) 0 0;
 }
 
-.formvk-mobile-popup-form-footer {
+.@{formvk-prefix}-popup-form-footer {
   display: flex;
   gap: 12px;
   margin-top: 16px;

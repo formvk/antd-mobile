@@ -19,13 +19,33 @@ yarn add @formvk/antd-mobile @formvk/core @formvk/react @formvk/schema antd-mobi
 
 ## 样式
 
-样式不使用 cssinjs，全部落在普通 CSS 文件，类名统一前缀 `formvk-mobile`，并复用 antd-mobile 的全局 CSS 变量。
+样式使用 Less 编写，同时提供两种产物：
 
-包入口已通过副作用导入注入样式，使用 Vite / Webpack 等打包器时无需手动引入；也可以显式引入：
+| 产物 | 引入方式 | 适用场景 |
+| --- | --- | --- |
+| 编译后的 CSS | `import '@formvk/antd-mobile/style.css'` | 使用默认前缀，零配置 |
+| Less 源码 | `@import '@formvk/antd-mobile/style.less';` | 需要自定义类名前缀或做样式微调 |
+
+包入口已通过副作用导入注入编译后的样式，使用 Vite / Webpack 等打包器时无需手动引入。类名默认前缀为 `adm-formvk`，颜色 / 圆角 / 字号复用 antd-mobile 的 `--adm-*` 全局 CSS 变量。
+
+### 自定义前缀
+
+类名前缀由 Less 变量 `@formvk-prefix` 与 JS 侧 `setPrefixCls` 共同决定，两边必须保持一致：
+
+```less
+// 1. 引入 Less 源码。Less 变量按最后一次声明取值，覆盖必须写在 import 之后
+@import '@formvk/antd-mobile/style.less';
+@formvk-prefix: my-prefix;
+```
 
 ```ts
-import '@formvk/antd-mobile/style.css'
+// 2. 应用入口同步 JS 侧前缀
+import { setPrefixCls } from '@formvk/antd-mobile'
+
+setPrefixCls('my-prefix')
 ```
+
+自定义前缀后需要由构建工具编译 Less（Vite / Webpack 需安装 `less`），不要再引入 `style.css`。
 
 ## 组件注册表
 

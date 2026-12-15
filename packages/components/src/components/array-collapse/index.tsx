@@ -40,6 +40,7 @@ export const ArrayCollapse: ReactFC<IArrayCollapseProps> = observer(props => {
   const field = useField<ArrayField>()
   const schema = useFieldSchema()
   const prefixCls = usePrefixCls('array-collapse', restProps)
+  const badgeCls = usePrefixCls('errors-badge')
   const [activeKeys, setActiveKeys] = useState<string[]>(() =>
     field ? takeDefaultActiveKeys(field, defaultOpenPanelCount) : []
   )
@@ -114,7 +115,7 @@ export const ArrayCollapse: ReactFC<IArrayCollapseProps> = observer(props => {
                   onlyRenderProperties
                 />
                 {errors.length ? (
-                  <Badge content={errors.length} wrapperClassName="errors-badge">
+                  <Badge content={errors.length} wrapperClassName={badgeCls}>
                     {headerText}
                   </Badge>
                 ) : (

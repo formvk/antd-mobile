@@ -32,6 +32,7 @@ interface IFeedbackBadgeProps {
 
 const FeedbackBadge: ReactFC<IFeedbackBadgeProps> = observer(props => {
   const field = useField<ArrayField>()
+  const badgeCls = usePrefixCls('errors-badge')
   if (!field) return null
   const tab = props.title === undefined ? `${field.title || 'Untitled'} ${props.index + 1}` : props.title
   // 用字段路径精确匹配，避免索引 1 命中 items.10 等前缀相同项
@@ -39,7 +40,7 @@ const FeedbackBadge: ReactFC<IFeedbackBadgeProps> = observer(props => {
   const errors = field.form.queryFeedbacks({ type: 'error', address: `${path}.**` })
   if (errors.length) {
     return (
-      <Badge content={errors.length} wrapperClassName="errors-badge">
+      <Badge content={errors.length} wrapperClassName={badgeCls}>
         {tab}
       </Badge>
     )

@@ -23,7 +23,7 @@ describe('FormItem 装饰器', () => {
 
     expect(html).toContain('姓名')
     expect(html).toContain('请填写真实姓名')
-    expect(html).toContain('formvk-mobile-item-label-asterisk')
+    expect(html).toContain('adm-formvk-item-label-asterisk')
     expect(html).toContain('data-formvk-item')
   })
 
@@ -47,6 +47,6 @@ describe('FormItem 装饰器', () => {
     const html = renderForm()
 
     expect(html).toContain('data-formvk-help="error"')
-    expect(html).toContain('formvk-mobile-item-error')
+    expect(html).toContain('adm-formvk-item-error')
   })
 })
