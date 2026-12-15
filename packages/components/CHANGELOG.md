@@ -3,6 +3,10 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [0.2.0-beta.1](https://github.com/formvk/antd-mobile/compare/v0.2.0-beta.0...v0.2.0-beta.1) (2026-12-15)
+
+**Note:** Version bump only for package @formvk/antd-mobile
+
 # 0.2.0-beta.0 (2026-12-15)
 
 ### Features
